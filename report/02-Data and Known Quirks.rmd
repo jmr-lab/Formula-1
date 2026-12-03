@@ -279,7 +279,7 @@ afternoon: Castellotti's own car, sidelined by clutch failure after 14 laps
 but still classified eleventh, and Musso's, eliminated in an accident after
 two laps and classified fourteenth, a reminder that retirement and
 classification are independent attributes in this export, exactly as the
-classifications of Section 2.2.7 presuppose.
+classifications of Section 2.2.8 presuppose.
 
 The row is thus internally coherent once both columns are read together:
 the `points` column preserves the notional share attached to the
@@ -293,7 +293,32 @@ preserved as-is in the analytical schema.
 
 \newpage
 
-### 2.2.7 Unclassified Drivers Who Scored Points
+### 2.2.7 More Than Two Cars per Constructor
+
+The extract of Section 2.2.6 shows four Ferrari cars entered at the 1956
+Monaco Grand Prix, a detail that surprises the modern reader, for whom a
+constructor fields exactly two cars per race. This observation invites a
+systematic check: was Ferrari's four-car entry a one-off, or a reflection
+of an era in which constructors routinely entered larger contingents?
+
+Counting the distinct car numbers each team fielded per race across the
+entire championship history quantifies the extent of the practice. The
+average is `r mean_cars_per_race` cars per constructor per race, so the
+two-car era dominates the pooled sample numerically, while the extremes
+reach far beyond anything seen today:
+
+```{r, echo=FALSE, message=FALSE}
+kbl(cars_per_race_extremes, format = "latex", booktabs = TRUE, linesep = "") %>%
+  kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
+```
+
+The picture is unambiguous. Multi-car entries were not an exception but the norm of the sport's early decades: grands prix of the 1950s regularly featured three, four or more cars per constructor, mirroring the same era whose conventions (car sharing, shared awards, retroactive points) were examined in the preceding sections. The maximum observed value, `r max_cars_per_race` cars fielded by a single constructor in one race, belongs to Kurtis-Kraft at the Indianapolis 500, where the team entered a dozen or more cars in virtually every edition of the race during the 1950s; the phenomenon is therefore concentrated both in time (the first decades) and in place (the Indy oval, with its abundant private entries).
+
+The contrast with the modern regulation, two cars per constructor, strictly enforced, could hardly be sharper. Yet, far from being a data defect, the pattern faithfully records how the sport's entry rules evolved: grid caps and per-constructor limits are themselves historical regulations, and the export reflects each period's own rules. Like the quirks of the previous sections, no correction is called for: the multi-car entries are history, preserved as recorded, and any analysis comparing grids across eras must simply remain aware that the very notion of "cars entered per constructor" has changed meaning over the championship's seventy-plus seasons.
+
+\newpage
+
+### 2.2.8 Unclassified Drivers Who Scored Points
 
 The mirror image of the eligibility check of Section 2.2.6 concerns the
 classification flag. The naive expectation is again a strict correspondence:
@@ -329,7 +354,7 @@ Section 2.2.6, these rows are carried into the analytical schema unchanged.
 
 \newpage
 
-### 2.2.8 Country or Nationality
+### 2.2.9 Country or Nationality
 
 The `team` table attaches a single `nationality` attribute to every
 constructor. A first extract suffices to raise a question about how that

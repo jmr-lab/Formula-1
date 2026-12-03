@@ -1,0 +1,118 @@
+<!-- ================================================================ -->
+<!-- 04-History.rmd                                                    -->
+<!-- Chapter 4 : A Brief History of Formula 1, Told Through Its Data   -->
+<!-- Era buckets intentionally match f1_driver_summary:                -->
+<!--   1950-1968 | 1969-1993 | 1994-present                            -->
+<!-- ================================================================ -->
+
+This chapter tells the history of the championship using the record analysed
+in Chapters 2 and 3. It is deliberately not a retrospective written from the
+outside: every era boundary asserted below, every observation of regulatory
+change or dominance, corresponds to a measurable property of the dataset, and
+the figures supporting them are those already produced by the exploratory
+analysis. Where Chapter 3 isolated the four confounders one by one in the
+abstract, this chapter shows them operating in sequence, as the sport
+actually lived them. The chapter also fixes the vocabulary of *eras* used in
+the remainder of the book: the pioneering era (1950-1968), the era of
+professionalisation (1969-1993) and the modern era (1994 to the present),
+matching the periodisation already encoded in the analytical views described
+in Chapter 2.
+
+\newpage
+
+## 4.1 The Pioneering Era (1950-1968)
+
+The championship that began at Silverstone in May 1950 was, by modern
+standards, a different competition wearing the same name. The calendar of
+seven races (Section 3.2.1) was European almost without exception and was
+padded by the Indianapolis 500, an oval event contested largely by American
+teams under American rules — the origin of the Kurtis-Kraft entries whose
+multi-car contingents dominate the extremes of Section 2.2.7. Regulations
+governed engines far more loosely than chassis, constructors entered fleets
+of cars (Section 2.2.7), and those cars were shared freely between drivers
+(Sections 2.2.1-2.2.2), producing the shared wins, the fractional points and
+the single ineligible-scorer row documented in Sections 2.2.3-2.2.6.
+
+Reliability, not pace, decided most Sundays. The abandonment analysis of
+Section 3.3.2 shows the characteristic signature of the era: roughly half of
+the entries failed to reach the flag, so that a driver's win rate conflates
+outright speed with the ability to keep a machine alive for the full
+distance. It is in this environment that Juan Manuel Fangio's record must be
+read: five titles with four different constructors in eight seasons, a
+mobility across manufacturers that the dominance analysis of Section 3.4.1
+shows to be structurally impossible in any later era, and the highest
+title-per-season and win-per-race ratios of the record book
+(Section 3.1.1).
+
+```{r, echo=FALSE, fig.align="center", fig.cap = "Abandonment Ratio per Season, 1950-1968", fig.width = 5, fig.height = 3}
+plot_abandonment_ratio_era1
+```
+
+The era closes with the change that, more than any other, separates it from what follows: the professionalisation of safety and of the sport's organisation around Jackie Stewart's first title in 1969 — the first boundary of the periodisation adopted throughout this book, and the one the career segments of Section 3.2.2 make visually obvious.
+<!-- TODO (Formula1.R): build plot_abandonment_ratio_era1 as the -->
+<!-- era-restricted version of PLACEHOLDER 1 of Chapter 3 (share of -->
+<!-- abandoned entries per season, rolling mean, seasons 1950-1968 -->
+<!-- shaded or annotated). Same definition caveats as documented there. -->
+<!-- Optional table: grid sizes and car counts per constructor per race,-->
+<!-- first vs last season of the era, to show entry practice changing. -->
+
+\newpage
+
+## 4.2 Professionalisation (1969-1993)
+
+The second era is the championship's industrial adolescence. The grid professionalised: crews, budgets and engineering grew, the multi-car entries of the pioneer years disappeared into the two-car convention, shared drives vanished from the record after the 1950s (Section 2.2.2), and the sponsor money that arrived with television made reliability a business requirement rather than a virtue. Mechanically, the era delivered the improvements that collapse the abandonment curve of Section 3.3.2 from its 1950s plateau to levels a modern reader would recognise: a driver who could expect to finish became a driver whose pace alone differentiated him.
+
+Competitively, the era belongs to the great constructor cycles visible in the trajectory plots of Section 3.4.1: Lotus, McLaren, Williams and Ferrari trading stretches of dominance, each binding the titles of the period to a handful of seats. The rules churned no less than the engineering — the expansion of the calendar out of Europe, the points revisions traced in Section 3.5.1, and above all the retention rules whose anomalies the Surtees (1964, just before this era) and Senna (1988) exhibits of Section 3.5.2 preserve in the record: two seasons in which the driver with the most points did not win the title.
+
+The era also contains the figure the sport's memory cannot place — Ayrton Senna, three titles, dead at Imola in 1994 at the boundary that ends this period — and whose comparison with Alain Prost (four titles, rival and teammate) opens the teammate-comparison method of Section 3.4.2: the one controlled experiment the data affords, which the GOAT analysis of Chapter 5 will use.
+
+```{r, echo=FALSE, fig.align="center", fig.cap = "Constructor Trajectories of the Professionalisation Era, 1969-1993", fig.width = 5, fig.height = 3}
+plot_constructor_results_era2
+```
+
+<!-- TODO (Formula1.R): build plot_constructor_results_era2 as the era- -->
+<!-- restricted version of plotConstructorResults (cumulative points or -->
+<!-- wins per constructor, seasons 1969-1993, top 5 constructors). -->
+<!-- Optional table: era summary in the format of summary_table, -->
+<!-- restricted to 1969-1993 (races, drivers, winners, champions). -->
+
+\newpage
+
+## 4.3 The Modern Era (1994-Present)
+
+The third era begins with a death and the response to it. The Imola weekend of 1994 forced the sport into the sustained safety programme whose effects the career-length analysis of Section 3.2.2 measures directly: careers stretching from the sub-decade norms of the pioneer era to twenty seasons and beyond, as the risk of the profession fell below the threshold at which long careers become rational.
+
+Three structural traits define the period for analytical purposes. First, dominance cycles: Benetton, Williams, Ferrari, Brawn, Red Bull, Mercedes in succession — stretches during which a single constructor holds the machine advantage for seasons at a time, making the car-variable of Section 3.4 the primary explanation of several champions' tallies. Second, calendar inflation: the championship reaches twenty-four rounds, so that a modern career of two decades offers more races than the entire first twenty-five years of the championship combined (Section 3.2.1). Third, scoring stability with periodic shocks: the 25-point system of 2010 and the sprint and fastest-lap bonus mechanisms of the 2010s (Sections 3.5.1) are revisions of the same magnitude as anything earlier in the record, so the modern era's units are no more stable than its predecessors' — the normalisation argument of Chapter 5 applies to Verstappen and Hamilton as surely as to Fangio.
+
+The era's two statistical monuments frame the GOAT question with which the book opened: the Schumacher and Hamilton septuple titles, achieved inside the longest dominance cycles in the record, and the point totals of Verstappen and Alonso that outrank Schumacher's (Section 3.1.1) under a system paying four times as generously per win as the 1950s one. That a seven-time champion and a driver with two share the same ledger is not a contradiction; it is the inflation of opportunity and units made visible, and the final exhibit the GOAT analysis must correct.
+
+```{r, echo=FALSE, fig.align="center", fig.cap = "Wins vs Races in the Modern Era, 1994-Present", fig.width = 5, fig.height = 3}
+wins_vs_races_era3
+```
+
+<!-- TODO (Formula1.R): build wins_vs_races_era3 as the era-3 restricted -->
+<!-- version of wins_vs_races (Section 3.3.1), highlighting Schumacher, -->
+<!-- Hamilton, Verstappen. -->
+<!-- Optional: repeat the summary_table and constructor_summary_table -->
+<!-- restricted to 1994-2025, for symmetry with the two earlier eras. -->
+
+\newpage
+
+## 4.4 Synthesis: Three Eras, Three Different Sports
+
+The three periods are distinguishable in the data by simple, measurable signatures, summarised below; they are not narrative conveniences but boundaries in the behaviour of the underlying numbers.
+
+```{r, echo=FALSE}
+kbl(era_synthesis_table, format = "latex", booktabs = TRUE,
+    linesep = "", caption = "Measurable Signatures of the Three Eras") %>%
+  kableExtra::kable_styling(font_size = 9, latex_options = "hold_position")
+```
+
+Read as one series, the record shows that none of the quantities the GOAT question needs — a race, a season, a title, a point, even a career — has kept a stable definition across the seventy-five seasons this book covers. Each era changed at least one of the four confounders of Chapter 3: the pioneering era's opportunity scarcity and attrition, the professionalisation's constructor cycles and retention rules, the modern era's calendar inflation and unit revaluations. Any comparison that treats the three eras as one sample inherits whichever conventions happened to prevail when a driver happened to race.
+
+It is for this reason that the GOAT analysis of Chapter 5 proceeds as it does: each driver's record is revalued under the three normalisations established in Section 3.5.3 — common scoring, common calendar, common longevity — before any ranking is attempted, and the residual differences that no reconstruction can remove (equipment parity, the retention mechanics, fortune itself) are carried as documented limitations rather than assumed away. The history told in this chapter is, in the end, the justification of that method.
+<!-- TODO (Formula1.R): build era_synthesis_table, one row per era with -->
+<!-- columns: era, seasons, races/season (mean), championship drivers, -->
+<!-- winners, champions, mean abandonment share, constructors with a -->
+<!-- title. All computable from f1summary / the analytical views. -->
+

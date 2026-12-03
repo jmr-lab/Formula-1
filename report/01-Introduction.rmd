@@ -1,3 +1,5 @@
+## 1.1 The Question of the Greatest
+
 When posed the question, "Who is or was the best Formula 1 driver of all time?" an AI agent will likely first mention **Lewis Hamilton**, followed by **Michael Schumacher**, based primarily on their respective world championship titles. If asked for a list of top drivers, it might also include **Juan Manuel Fangio**, **Alain Prost**, **Max Verstappen**, and **Sebastian Vettel**, arranged alphabetically. **Fangio** stands out with five championships, while the others each have four.
 
 Interestingly, many fans regard **Ayrton Senna**, with his three titles, as a superior driver compared to **Alain Prost**, despite the latter's four championships. This raises the question: how significant are titles in evaluating a driver’s greatness? Should we consider alternative criteria for determining who truly excels?
@@ -11,3 +13,212 @@ knitr::include_graphics(here::here("images", "report", "tintin.png"))
 Complicating matters further, the rules of Formula 1 have evolved significantly over the years. The number of races has increased (from seven during Fangio's era to 22 today), and the points system has undergone various changes. For instance, the winner received 8 points until **1960**, then 9 points until **1990**, followed by 10 points until **2009**, and has been set at 25 points since **2010**. Additionally, until **1990**, only the best results counted towards the championship, which allowed Senna to secure the title in **1990** against Prost, despite the latter having more points overall; under modern rules, Prost would have been awarded the title instead.
 
 Ultimately, it is evident that even the most skilled drivers depend significantly on their cars' performance. Both Alain Prost in **1991** and Lewis Hamilton in **2025** encountered substantial difficulties while driving for Ferrari, so much so that Prost was dismissed from his team after comparing his car to a "truck." This raises an important question: to what extent is a world title attributable to the car, and how much is a reflection of the driver's ability?
+
+Answering that question requires more than passion for the sport or a
+command of its statistics: it requires an understanding of what kind of
+competition Formula 1 actually is, one that produces records whose meaning
+shifts with the rules, the calendars and the machines that deliver them.
+The remainder of this chapter therefore pauses over the object of the study
+itself: Section 1.2 describes the anatomy of the championship — its format,
+its constructors, the market that separates engines from chassis, and the
+scoring conventions that have never stood still — not as background
+reading, but because each of these structural traits resurfaces in the data
+itself, as a quirk of Chapter 2, a confounder of Chapter 3, or a
+normalisation demanded by the analysis of Chapter 5. Readers who know the
+sport will find in it the justification for the vocabulary this book uses;
+readers who do not will find the legend without which the maps that follow
+cannot be read.
+
+## 1.2 What is Formula 1?
+
+Because the remainder of this book analyses Formula 1 the way one would
+analyse any other longitudinal dataset, it is worth pausing over the object
+itself. What follows is not a fan's introduction to the sport, but the
+minimal technical description required to understand why the championship
+produces the records it does, why those records take the shape described in
+Chapter 2, and why several of them cannot be compared naively, as Chapter 3
+will demonstrate. Readers familiar with the sport may skim this section for
+its vocabulary; readers unfamiliar with it should treat it as the legend to
+the map used throughout the study.
+
+### 1.2.1 The Competition Format
+
+Formula 1 is the premier category of international single-seater circuit
+racing, governed since its inception by the Fédération Internationale de
+l'Automobile (FIA). Its principal product is the *Formula One World
+Championship*, contested every year since 1950 without interruption — a
+continuity rare among sporting competitions and the single most important
+property of the dataset analysed in this book, since it provides
+three-quarters of a century of annually comparable observations.
+
+A championship season consists of a series of *Grands Prix* held on
+closed circuits around the world, on natural ovals, permanent road courses
+and temporary street tracks alike. The calendar has expanded dramatically:
+the inaugural 1950 season comprised seven European rounds, whereas recent
+seasons count twenty-four. This growth is not an incidental backdrop but a
+central analytical variable — it is the first of the four confounders
+isolated in Chapter 3, and the opener of Section 3.2. At each event, drivers
+race single-seat, open-cockpit cars built to a common sporting and technical
+regulation that is rewritten, in whole or in part, at frequent intervals;
+the "formula" of the name refers precisely to this set of rules, which caps
+what the engineers may do and thereby defines what the competitors must
+excel at.
+
+Crucially, the championship awards **two separate world titles at every
+round of the standings**:
+
+* the **Drivers' Championship**, credited to the driver who accumulates the
+  most championship points over the season; and
+* the **Constructors' Championship**, credited to the constructor whose
+  nominated pairs of cars accumulate the most points over the season.
+
+The double title matters for this study in a way that goes beyond trivia.
+It forces the sport's own record-keeping to attach every result, from the
+very first race of 1950, to two entities at once: a *driver* and a
+*constructor*. This dual attribution is exactly what makes the dataset
+suitable for the analysis of Chapter 3.4, which asks how much of a driver's
+achievement belongs to the machine. Had the championship crowned drivers
+alone, the manufacturer dimension — and with it the principal instrument for
+separating man from car — would not exist in the record at all.
+
+### 1.2.2 The Constructors and the Engine Market
+
+A *constructor* is an entity that designs and builds its own racing car:
+chassis, aerodynamics, suspension and the integration of all components.
+This is the term used throughout the sport's regulations and throughout this
+book, deliberately preferred to the looser "team". Its significance lies in
+what a constructor is **not** required to build: the engine.
+
+Formula 1 has never obliged constructors to manufacture their own engines,
+and for most of the championship's history, most have not. Engines are
+acquired from specialist manufacturers — Ferrari, Mercedes, Renault/Honda
+under various badges, Cosworth in earlier decades — either as a *works*
+customer of the engine maker (typically the manufacturer's own racing arm or
+its most favoured client) or as an *ordinary customer* buying substantially
+the same unit as several rivals. Some eras saw extreme forms of this market:
+in the 1980s a single Ford-Cosworth engine supplied the majority of the grid,
+making the machines racing against each other genuine siblings in their power
+units and rivals only in chassis, drivers and organisation. Conversely, some
+great constructor names never built engines at all — Lotus won its titles
+with Climax, Ford and Renault units; Williams with Cosworth, Renault and
+Honda — while others, Ferrari chief among them, have always built both car
+and engine under one roof.
+
+Two consequences of this structure matter analytically:
+
+1. **Performance has multiple sources.** A result reflects the chassis, the
+   engine, the driver, and the interaction between them. Because engines can
+   be purchased, the engine dimension is partially separable in the record:
+   a driver moving between two customer teams running the same engine
+   approximates a chassis-and-team-controlled comparison, and Chapter 3.4
+   exploits such configurations.
+2. **"The car" is an institution as much as a machine.** The constructor
+   persists across decades, drivers and technical regulations — Ferrari and
+   McLaren have entered every era of the sport — which is why the
+   constructor-trajectory analysis of Section 3.4.1 can speak of "the
+   Mercedes era" or "the Red Bull era" as stable entities, and why
+   nationality, membership and even the legal identity of a constructor can
+   shift over seventy years. Section 2.2.9 documents exactly such a
+   drift in the dataset, and the season-scoped correction mechanism the
+   pipeline applies to it.
+
+A related quirk of the historical record already anticipated in Chapter 2
+belongs to this structure: before commercial constraints standardised
+entries, a constructor could enter three, four or more cars in a single
+race (Section 2.2.7), and those cars were frequently shared or handed
+between drivers mid-race (Sections 2.2.1–2.2.2). Both practices are
+inconceivable today, where each constructor fields exactly two cars with
+exactly two nominated drivers across the entire season — yet both are
+faithfully preserved in the data, and any reader of the early-season
+tables in this book will encounter them repeatedly.
+
+### 1.2.3 The Race Weekend and the Sessions
+
+A modern Grand Prix is not a single race but a three-day meeting composed
+of distinct on-track sessions:
+
+* **Practice sessions** (typically three, of escalating length), which carry
+  no competitive result;
+* **Qualifying**, which determines the *starting order* of the race —
+  drivers contest it individually against the clock, and the fastest takes
+  the front of the grid, a considerable advantage on most circuits; and
+* **The race itself**, run over a fixed number of laps approximating a
+  target distance of roughly 305 kilometres, classified by finishing order,
+  with cars that have completed insufficient distance excluded from the
+  classification.
+
+The session structure matters here for a practical reason: the source
+database records events with exactly this granularity. What the analyst
+calls "a race" corresponds to a *round* of the championship, one
+*circuit*, one *date*, and one *session* of competitive type among several
+recorded for the weekend. Chapter 2 and the companion pipeline project
+describe how the export decomposes each weekend into `session` and
+`session_entry` tables — which is why, for instance, the winner-uniqueness
+audit of Section 2.2.1 must be conducted against the race-type session and
+not against the weekend as a whole. Readers will also recognise here the
+origin of the vocabulary used throughout this book: a *classification*
+(status versus finishing position, Section 2.2.8), a *grid* entry, a *round*
+(the number of a Grand Prix within its season — the first round of a season
+is not raced at the same venue from one year to the next).
+
+Strategy deserves a paragraph, because it shapes the underlying numbers that
+this study will aggregate. Cars race on deliberately degradable tyres
+chosen from a small per-weekend allocation, and must, in dry races, use at
+least two different compounds — forcing at least one pit stop. Fuel is
+capped, engines and gearboxes are rationed across several race weekends, and
+overtaking is simultaneously essential and physically difficult, so that the
+pace at which a car can *qualify* is generally faster than the pace at which
+it can *race*. None of this enters the tables directly, but every statistic
+this book computes — a percentage of wins, a points total, an average
+finishing position — is the surface expression of a system in which
+engineering, tyre management and tactical risk are as decisive as raw
+speed, and the reader should bear that in mind when a driver's figures are
+attributed to "ability" in the loose sense.
+
+### 1.2.4 Scoring and the Shape of the Record
+
+Points are awarded at the end of each race to the classified finishers,
+on a descending scale fixed by the regulations in force that season; a
+bonus point for setting the race's fastest lap has been introduced,
+withdrawn and reintroduced at various epochs (Sections 2.2.4–2.2.5 trace its
+traces in the data, including its seven-way division at the 1954 British
+Grand Prix). Only the sum of a driver's championship points, not his race
+results per se, decides the two titles — a distinction of importance in the
+early decades, when only a driver's *best results* counted toward his total
+(Section 3.5.2 exhibits seasons in which the driver scoring the most points
+did not win the championship on precisely this mechanism).
+
+The decisive feature of the scoring system, for present purposes, is that
+**it has changed essentially without pause**. The winner's reward rose from
+8 points in the 1950s to 9, then 10, then 25 points today; the number of
+positions earning points grew from five to ten; bonus points appeared,
+disappeared and reappeared; and the *counting* rules — how many of a
+season's results a driver could retain — changed repeatedly between 1950
+and 1990. Section 3.5 documents the sequence in detail and Chapter 4
+normalises it away; the reader should simply retain at this stage that a
+"point" is not a constant unit across the championship's history, that
+Neptune's trident of first-place-to-second-place reward steepness has swung
+by tens of percent between eras (Figure 3.x), and that a career total of
+championship points therefore mixes at least eight distinct currencies.
+
+### 1.2.5 Why This Description Was Necessary
+
+Three threads running through this section recur throughout the book and
+justify its inclusion:
+
+* **Continuity**: the championship has run every year since 1950, producing
+  the long, complete series that makes era comparison conceivable at all —
+  and whose completeness the pipeline of the companion project is engineered
+  to preserve, from retroactive disqualifications to season-scoped
+  nationality corrections.
+* **Dual attribution**: every result belongs to a driver *and* a
+  constructor, giving this study its only genuine lever against the
+  machine-effect of Section 3.4.
+* **Non-stationarity**: the rules — calendars, scoring, entry rights,
+  eligibility — have never stood still. This is what makes the GOAT
+  question of Chapter 5 genuinely hard, and what motivates the three
+  normalisations (scoring, calendar, longevity) under which alone the
+  answer will be attempted.
+
+With the object of the study thus bounded, the next chapter turns to the
+data that records it.

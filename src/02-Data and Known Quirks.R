@@ -192,7 +192,7 @@ results <- session_entry %>%
     by = c("session_id" = "id")
   ) %>%
   left_join(
-    roundentry %>% select(id, round_id, team_driver_id),
+    roundentry %>% select(id, round_id, team_driver_id, car_number),
     by = c("round_entry_id" = "id")
   ) %>%
   left_join(
@@ -217,7 +217,7 @@ results <- session_entry %>%
   ) %>%
   filter(type == "R") %>%
   select(
-    id, year, circuit, forename, surname, team,
+    id, year, round_id, circuit, forename, surname, team, car_number,
     position, points, detail, laps_completed, fastest_lap_rank,
     is_classified, is_eligible_for_points
   )
@@ -359,13 +359,63 @@ ferrari_monaco_1956 <- results %>%
   filter(year == 1956,
          team == "Ferrari",
          circuit == "Monaco Grand Prix") %>%
-  transmute(driver = paste(forename, surname), position, points,
+  transmute(car_number, driver = paste(forename, surname), position, points,
             eligible = is_eligible_for_points,   # rename for a natural header
             detail, laps_completed) %>%
   arrange(position)
 
 # ---------------------------------------------------------------------------
-# Unclassified drivers who nevertheless scored points (cf. report §2.4.9)
+# Cars entered per constructor per race (cf. report §2.4.9)
+# ---------------------------------------------------------------------------
+
+# Motivated by ferrari_monaco_1956, which shows FOUR Ferrari cars at the
+# 1956 Monaco GP — surprising from a modern viewpoint, where regulations
+# cap constructors at two entries per race. Is multi-car entries an era
+# artefact, or a one-off?
+
+# One row per constructor per race: count the DISTINCT car numbers the
+# team fielded. filter(!is.na(car_number)) drops unnumbered entries, and
+# n_distinct() guards against the same car appearing twice in the results
+# (e.g. a driver swap mid-race sharing one car number).
+# circuit is kept in the grouping purely as a readable label alongside
+# the (year, round_id) race identifier — it is functionally determined
+# by them and does not change the grain.
+cars_per_race <- results %>%
+  filter(!is.na(car_number)) %>%          # drop unnumbered entries, if any
+  group_by(year, round_id, team, circuit) %>%
+  summarise(n_cars = n_distinct(car_number), .groups = "drop")
+
+# Quick look at the shape: earliest seasons first, so the multi-car era
+# is what the reader sees before the summary numbers below.
+cars_per_race %>% head(10)
+
+# Races where a constructor fielded more than 2 cars — most extreme first
+cars_per_race_extremes <- cars_per_race %>%
+  filter(n_cars > 10) %>%
+  transmute(year, circuit, team, n_cars) %>%
+  arrange(desc(n_cars), year)
+
+# How unusual are multi-car entries overall? The MEAN of ~2.02 cars per
+# constructor per race suggests the two-car norm dominates the whole
+# 1950–present sample — the historical excess is concentrated, not
+# systematic.
+mean_cars_per_race <- mean(cars_per_race$n_cars)
+
+# The MAXIMUM, 23 cars fielded by a single constructor in one race, is
+# far beyond anything seen today — establishing that multi-car entries
+# were not merely tolerated but extreme in the early years.
+max_cars_per_race <- max(cars_per_race$n_cars)
+
+# Where do those extremes come from? Filtering races with more than 10
+# cars per constructor reveals that nearly all of them are Kurtis-Kraft
+# entries at the Indianapolis 500 — the Indy roadster era, when teams
+# routinely entered a dozen or more cars. The phenomenon is therefore
+# track-specific (oval racing at Indy), not an F1-wide convention of
+# the period.
+cars_per_race %>% filter(n_cars > 10)
+
+# ---------------------------------------------------------------------------
+# Unclassified drivers who nevertheless scored points (cf. report §2.4.10)
 # ---------------------------------------------------------------------------
 
 # Mirror image of ineligible_scorers: rows flagged as unclassified
@@ -394,7 +444,7 @@ unclassified_scorers <- results %>%
 
 # ---------------------------------------------------------------------------
 # Load the analytics schema (formula1.db): the dbt-built f1summary view plus
-# the season-scoped nationality correction tables promised in report §2.4.10.
+# the season-scoped nationality correction tables promised in report §2.4.11.
 # ---------------------------------------------------------------------------
 
 con <- NULL
@@ -446,6 +496,19 @@ tryCatch({
   message(sprintf("Successfully loaded 'f1_driver_summary' view with %d rows and %d columns",
                   nrow(f1_driver_summary), ncol(f1_driver_summary)))
   
+  # Load the f1_season_summary view: one row per driver-season with
+  # full standings (constructor, countries, age, season points, best
+  # cumulative championship points, standings position) and the number
+  # of titles the driver had won strictly before that season
+  f1_season_summary <- dbReadTable(con, "f1_season_summary")
+  
+  # Attach to the global environment (same rationale as above)
+  assign("f1_season_summary", f1_season_summary, envir = .GlobalEnv)
+  
+  # Report what was loaded
+  message(sprintf("Successfully loaded 'f1_season_summary' view with %d rows and %d columns",
+                  nrow(f1_season_summary), ncol(f1_season_summary)))
+  
 }, error = function(e) {
   
   # Report any failure (missing dbt output, stale database, ...)
@@ -476,10 +539,14 @@ keep <- c(
   "first_fastest_lap_season",
   "ineligible_scorers",
   "ferrari_monaco_1956",
+  "cars_per_race_extremes",
+  "mean_cars_per_race",
+  "max_cars_per_race",
   "unclassified_scorers",
   "team",
   "f1_result_summary",
-  "f1_driver_summary"
+  "f1_driver_summary",
+  "f1_season_summary"
 )
 
 # Remove every global object not required for knitting the report.

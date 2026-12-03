@@ -70,6 +70,13 @@ knitr::opts_chunk$set(echo = TRUE)
 
 \newpage
 
+# 4. A Brief History of Formula 1
+
+```{r child="04-History.rmd"}
+```
+
+\newpage
+
 # 9. References
 
 ```{r child="09-References.rmd"}

@@ -104,36 +104,40 @@ plot_wins_oneplus <- win_counts %>%
   theme_minimal() +
   theme(text = element_text(size = 9),
         axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
-
 # Calculate total points for each driver in winning years
-world_champions <- f1_result_summary %>%
-  select(cumulPoints, points, positionOrder, year, constructorName, driverName, driverCountry) %>%
-  group_by(year, driverName, driverCountry) %>%
-  summarize(total_points = sum(points, na.rm = TRUE),
-            total_cumul_points = max(cumulPoints, na.rm = TRUE),
-            .groups = 'drop') %>%
-  group_by(year) %>%
-  filter(total_cumul_points == max(total_cumul_points) & year < 2026) %>%
-  ungroup() %>%
-  group_by(driverName) %>%
-  mutate(previous_titles = row_number() - 1) %>%
-  ungroup()
+world_champions <- f1_season_summary %>%
+  filter(position == 1) %>%
+  select(year = season, driverName, driverCountry, total_points, total_cumul_points = max_cumul_points, previous_titles)
+#world_champions <- f1_result_summary %>%
+#  select(cumulPoints, points, positionOrder, year, constructorName, driverName, driverCountry) %>%
+#  group_by(year, driverName, driverCountry) %>%
+#  summarize(total_points = sum(points, na.rm = TRUE),
+#            total_cumul_points = max(cumulPoints, na.rm = TRUE),
+#            .groups = 'drop') %>%
+#  group_by(year) %>%
+#  filter(total_cumul_points == max(total_cumul_points) & year < 2026) %>%
+#  ungroup() %>%
+#  group_by(driverName) %>%
+#  mutate(previous_titles = row_number() - 1) %>%
+#  ungroup()
 
 # Calculating total career points regardless of titles
-career <- f1_result_summary %>%
-  group_by(driverCountry, driverName) %>%
-  summarize(wins = sum(positionOrder == 1, na.rm = TRUE),
-            races = n(),
-            seasons = n_distinct(year),
-            points = sum(points, na.rm = TRUE),
-            career_start = min(year),
-            career_end = max(year),
-            career_length = n_distinct(year),
-            .groups = 'drop')
+career <- f1_driver_summary %>%
+  select(driverCountry, driverName, wins, races, seasons, points, career_start, career_end, career_length, countryImage)
+#career <- f1_result_summary %>%
+#  group_by(driverCountry, driverName) %>%
+#  summarize(wins = sum(positionOrder == 1, na.rm = TRUE),
+#            races = n(),
+#            seasons = n_distinct(year),
+#            points = sum(points, na.rm = TRUE),
+#            career_start = min(year),
+#            career_end = max(year),
+#            career_length = n_distinct(year),
+#            .groups = 'drop')
 
 # Replace country name by link to image
-career <- career %>%
-  mutate(countryImage = paste0("images/flags/icons8-", gsub(" ", "-", tolower(driverCountry)), "-50.png"))
+#career <- career %>%
+#  mutate(countryImage = paste0("images/flags/icons8-", gsub(" ", "-", tolower(driverCountry)), "-50.png"))
 
 # Filter driver summary view to keep only drivers who won at least one title
 f1_summary <- f1_driver_summary %>%
@@ -179,16 +183,30 @@ wc_high_wins <- wc_high_wins %>%
 wc_high_wins
 
 # Plotting probability of winning a new title
+#plot_prob_titles <- summary_titles %>%
+#  filter(!is.na(prob_winning) & titles < 6) %>%
+#  ggplot(aes(x = titles, y = prob_winning)) +
+#  geom_line(color = "orange", size = 1) +
+#  geom_point(color = "orange", size = 2) +
+#  labs(x = "Titles", y = "Probability of Winning") +
+#  scale_x_continuous(breaks = summary_titles$titles) +
+#  scale_y_continuous(labels = scales::percent, 
+#                     breaks = seq(0, 1, by = 0.1), 
+#                     limits = c(0, 1)) +
+#  theme_minimal() +
+#  theme(text = element_text(size = 9))
 plot_prob_titles <- summary_titles %>%
   filter(!is.na(prob_winning) & titles < 6) %>%
   ggplot(aes(x = titles, y = prob_winning)) +
-  geom_line(color = "orange", size = 1) +
+  geom_line(color = "orange", linewidth = 1) +
   geom_point(color = "orange", size = 2) +
   labs(x = "Titles", y = "Probability of Winning") +
   scale_x_continuous(breaks = summary_titles$titles) +
-  scale_y_continuous(labels = scales::percent, 
-                     breaks = seq(0, 1, by = 0.1), 
-                     limits = c(0, 1)) +
+  scale_y_continuous(
+    labels = scales::percent,
+    breaks = seq(0, 1, by = 0.1),
+    limits = c(0, 1)
+  ) +
   theme_minimal() +
   theme(text = element_text(size = 9))
 
@@ -451,19 +469,20 @@ plotConstructorResults <- constructorResults %>%
 plotConstructorResults
 
 # Drivers
-driverResults <- f1_result_summary %>%
-  group_by(year, driverCountry, driverName) %>%
-  summarise(wins = sum(positionOrder == 1, na.rm = TRUE),
-            points = sum(points),
-            .groups = 'drop') %>%
-  group_by(year) %>%
-  arrange(desc(points)) %>%
-  mutate(positionOrder = row_number(),
-         countryImage = paste0("images/flags/icons8-", gsub(" ", "-", tolower(driverCountry)), "-50.png")) %>%
-  ungroup() %>%
-  arrange(year, -points)
+#driverResults <- f1_result_summary %>%
+#  group_by(year, driverCountry, driverName) %>%
+#  summarise(wins = sum(positionOrder == 1, na.rm = TRUE),
+#            points = sum(points),
+#            .groups = 'drop') %>%
+#  group_by(year) %>%
+#  arrange(desc(points)) %>%
+#  mutate(positionOrder = row_number(),
+#         countryImage = paste0("images/flags/icons8-", gsub(" ", "-", tolower(driverCountry)), "-50.png")) %>%
+#  ungroup() %>%
+#  arrange(year, -points)
+driverResults <- f1_season_summary %>%
+  select(year = season, driverCountry, driverName, wins, points = max_cumul_points, positionOrder = position, countryImage)
 driverResults
-
 # Plot the driverResults :
 plotDriverResults <- driverResults %>%
   filter(positionOrder <= 2) %>%
