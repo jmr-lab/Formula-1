@@ -103,9 +103,12 @@ wins_vs_races_era3
 The three periods are distinguishable in the data by simple, measurable signatures, summarised below; they are not narrative conveniences but boundaries in the behaviour of the underlying numbers.
 
 ```{r, echo=FALSE}
-kbl(era_synthesis_table, format = "latex", booktabs = TRUE,
-    linesep = "", caption = "Measurable Signatures of the Three Eras") %>%
-  kableExtra::kable_styling(font_size = 9, latex_options = "hold_position")
+kbl(era_synthesis_table, format = "latex", booktabs = TRUE, escape = FALSE,
+    linesep = "",
+    caption = "Measurable Signatures of the Three Eras") %>%
+  kableExtra::kable_styling(font_size = 9, latex_options = "hold_position") %>%
+  kableExtra::column_spec(2:(ncol(era_synthesis_table) - 1), width = "1.5cm") %>%
+  kableExtra::column_spec(ncol(era_synthesis_table), width = "2cm")
 ```
 
 Read as one series, the record shows that none of the quantities the GOAT question needs — a race, a season, a title, a point, even a career — has kept a stable definition across the seventy-five seasons this book covers. Each era changed at least one of the four confounders of Chapter 3: the pioneering era's opportunity scarcity and attrition, the professionalisation's constructor cycles and retention rules, the modern era's calendar inflation and unit revaluations. Any comparison that treats the three eras as one sample inherits whichever conventions happened to prevail when a driver happened to race.

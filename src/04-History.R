@@ -73,7 +73,7 @@ era_synthesis_table <- f1_era_entries %>%
          Champions, Mean_abandonment_pct) %>%
   rename(Era                   = era,
          `Races/season`        = Races_per_season,
-         `Mean abandonment (%)` = Mean_abandonment_pct)
+         `Mean abandonment (\\%)` = Mean_abandonment_pct)
 
 # ---- Render (used in the 04-History.rmd chunk) -----------------------------
 kbl(era_synthesis_table, format = "latex", booktabs = TRUE, escape = FALSE,
@@ -104,8 +104,9 @@ plot_abandonment_ratio_era1 <- f1_era_entries %>%
   group_by(year) %>%
   summarise(abandonment_share = mean(is_abandoned, na.rm = TRUE),
             n_entries = n(), .groups = "drop") %>%
-  mutate(rolling = zoo::rollmean(abandonment_share, k = 3,
-                                 fill = NA, align = "center")) %>%
+  mutate(rolling = zoo::rollapply(abandonment_share, width = 3,
+                                  FUN = mean, partial = TRUE,
+                                  align = "center")) %>%
   ggplot(aes(x = year)) +
   geom_col(aes(y = abandonment_share), alpha = 0.25,
            fill = ERA_COLS[["Pioneering era (1950-1968)"]]) +
