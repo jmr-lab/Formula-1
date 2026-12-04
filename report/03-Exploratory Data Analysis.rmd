@@ -497,6 +497,10 @@ championship's history.
 <!-- abandonment share, or the contenders-only series.             -->
 <!-- ============================================================ -->
 
+```{r era-reliability, echo=FALSE, fig.width=9, fig.height=4.5, fig.cap="Abandonment rate per season: all entries (bars) vs race winners and season champion (lines)"}
+season_reliability_plot
+```
+
 In the 1950s roughly half the field failed to finish a typical Grand Prix;
 mechanical attrition, not pace, eliminated most competitors before the flag.
 A driver's win percentage in that era therefore conflates two skills: beating
