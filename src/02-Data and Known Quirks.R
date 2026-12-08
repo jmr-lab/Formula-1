@@ -475,8 +475,7 @@ tryCatch({
   # Load the f1_result_summary view: the main per-driver/per-constructor aggregate
   # used throughout Chapter 4 (EDA)
   f1_result_summary <- dbReadTable(con, "f1_result_summary")
-  roundentry <- dbReadTable(con, "roundentry")
-  
+
   # Attach to the global environment (same rationale as above)
   assign("f1_result_summary", f1_result_summary, envir = .GlobalEnv)
   
@@ -720,10 +719,7 @@ cars_per_race %>% filter(cars > 10)
 # bonus point earned remains attached to his name.
 #
 # Corroboration structure (used in the prose):
-#   - rows from 1958 onward carry fastest_lap_rank == 1 directly
-#     (coverage boundary documented in first_fastest_lap_season);
-#   - earlier rows show the same one-point signature but the rank column
-#     cannot confirm them.
+#   - is_fastest_lap == 1
 #
 # Historical curiosity embedded here: Stirling Moss at the 1959 French GP —
 # disqualified after setting the fastest lap, the only disqualified driver
@@ -733,9 +729,9 @@ unclassified_scorers <- f1_result_summary %>%
          is_classified == "f",
          points > 0) %>%
   transmute(year, circuit, driverImage, driverName,
-            constructorImage, constructorName, positionOrder, points, status, rank) %>%
+            constructorImage, constructorName, positionOrder, points, status, is_fastest_lap) %>%
   arrange(year, circuit)
 unclassified_scorers <- unclassified_scorers %>%
   mutate(constructor = paste0(map_chr(constructorImage, flag_prefix), constructorName),
          driver = paste0(map_chr(driverImage, flag_prefix), driverName)) %>%
-  select(year, circuit, driver, constructor, positionOrder, points, status, rank)
+  select(year, circuit, driver, constructor, positionOrder, points, status, is_fastest_lap)
