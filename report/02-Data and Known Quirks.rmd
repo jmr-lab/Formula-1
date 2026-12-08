@@ -135,7 +135,7 @@ Consulting the historical record resolves the apparent contradiction, and it inv
 The extract below places this single violating row in its full context by listing every Ferrari entry of that race:
 
 ```{r, echo=FALSE, message=FALSE}
-kbl(ferrari_monaco_1956, format = "latex", booktabs = TRUE, linesep = "") %>%
+kbl(ferrari_monaco_1956, format = "latex", booktabs = TRUE, escape = FALSE, linesep = "") %>%
   kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
 ```
 
@@ -150,7 +150,7 @@ The extract of Section 2.2.5 shows four Ferrari cars entered at the 1956 Monaco 
 Counting the distinct car numbers each team fielded per race across the entire championship history quantifies the extent of the practice. The average is `r mean_cars_per_race` cars per constructor per race, so the two-car era dominates the pooled sample numerically, while the extremes reach far beyond anything seen today:
 
 ```{r, echo=FALSE, message=FALSE}
-kbl(cars_per_race_extremes, format = "latex", booktabs = TRUE, linesep = "") %>%
+kbl(cars_per_race_extremes, format = "latex", booktabs = TRUE, escape = FALSE, linesep = "") %>%
   kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
 ```
 
@@ -163,10 +163,10 @@ The contrast with the modern regulation, two cars per constructor, strictly enfo
 The mirror image of the eligibility check of Section 2.2.5 concerns the classification flag. The naive expectation is again a strict correspondence: a driver flagged as unclassified, one who did not complete a sufficient portion of the race distance, should record zero points. The export contains a sizeable group of violations of exactly this shape:
 
 ```{r, echo=FALSE, message=FALSE}
-kbl(unclassified_scorers, format = "latex", booktabs = TRUE, linesep = "") %>%
+kbl(unclassified_scorers, format = "latex", booktabs = TRUE, escape = FALSE, linesep = "") %>%
   kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
 ```
 
-The pattern in the extract admits a single coherent explanation: the **fastest-lap bonus point**. Every row in the table records exactly one point, the value traditionally attached to the fastest lap, and every detail describes a retirement: a mechanical failure, an accident, or, in one case, a disqualification. A driver who sets the fastest lap and then abandons the race cannot be classified, yet the bonus point earned before the retirement remains attached to his name. The rows from 1958 onwards make the mechanism directly visible, since they carry `fastest_lap_rank = 1` in the dedicated fastest-lap column of the results; the earlier rows show the same one-point signature.
+The pattern in the extract admits a single coherent explanation: the **fastest-lap bonus point**. Every row in the table records exactly one point, the value traditionally attached to the fastest lap, and every detail describes a retirement: a mechanical failure, an accident, or, in one case, a disqualification. A driver who sets the fastest lap and then abandons the race cannot be classified, yet the bonus point earned before the retirement remains attached to his name. The rows from 1958 onwards make the mechanism directly visible, since they carry `rank = 1` in the dedicated fastest-lap column of the results; the earlier rows show the same one-point signature.
 
 The extract also contains a historical curiosity: at the 1959 French Grand Prix, Stirling Moss was disqualified after setting the fastest lap of the race. Stripped of his classification but not of his bonus point, he appears in this table as the only disqualified driver of the period to score a championship point, a memorable edge case that the export preserves faithfully through the combination of the classification flag, a positive point value, and the `Disqualified` detail. Like the ineligible-scorer row of Section 2.2.5, these rows are carried into the analytical schema unchanged.
