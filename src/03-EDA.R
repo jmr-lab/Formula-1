@@ -627,7 +627,7 @@ season_reliability_plot <- ggplot() +
            fill = "wheat", color = "wheat", width = 1) +
   geom_line(data = season_reliability_lines, aes(x = year, y = rate, color = group),
             linewidth = 0.7) +
-  geom_point(data = df_lines, aes(x = year, y = rate, color = group), size = 1.8) +
+  geom_point(data = season_reliability_lines, aes(x = year, y = rate, color = group), size = 1.8) +
   scale_color_manual(values = c("Winners" = "#D16103", "Champion" = "#4A6FB5")) +
   scale_x_continuous(breaks = seq(1950, 2025, 5)) +
   scale_y_continuous(limits = c(0, 100)) +

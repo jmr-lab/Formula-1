@@ -167,6 +167,18 @@ kbl(unclassified_scorers, format = "latex", booktabs = TRUE, escape = FALSE, lin
   kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
 ```
 
-The pattern in the extract admits a single coherent explanation: the **fastest-lap bonus point**. Every row in the table records exactly one point, the value traditionally attached to the fastest lap, and every detail describes a retirement: a mechanical failure, an accident, or, in one case, a disqualification. A driver who sets the fastest lap and then abandons the race cannot be classified, yet the bonus point earned before the retirement remains attached to his name. The rows from 1958 onwards make the mechanism directly visible, since they carry `rank = 1` in the dedicated fastest-lap column of the results; the earlier rows show the same one-point signature.
+The pattern in the extract admits a single coherent explanation: the
+**fastest-lap bonus point**. Every row in the table records exactly one point,
+the value traditionally attached to the fastest lap, and every `detail`
+describes a retirement: a mechanical failure, an accident, or, in one case, a
+disqualification. The dedicated fastest-lap indicator confirms the mechanism
+for **every single row**: all of them carry `is_fastest_lap = 1`, i.e. each of
+these drivers set or jointly set the fastest lap of the corresponding race.
+The explanation is therefore exhaustive rather than probabilistic. A driver
+who sets the fastest lap and then abandons the race cannot be classified, yet
+the bonus point earned before the retirement remains attached to his name.
+Since each race's fastest lap is unique, or jointly held in the shared-award
+sense of Section 2.2.4, the set of unclassified one-point scorers is exactly
+the set of fastest-lap holders who retired.
 
 The extract also contains a historical curiosity: at the 1959 French Grand Prix, Stirling Moss was disqualified after setting the fastest lap of the race. Stripped of his classification but not of his bonus point, he appears in this table as the only disqualified driver of the period to score a championship point, a memorable edge case that the export preserves faithfully through the combination of the classification flag, a positive point value, and the `Disqualified` detail. Like the ineligible-scorer row of Section 2.2.5, these rows are carried into the analytical schema unchanged.
