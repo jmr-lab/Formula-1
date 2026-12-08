@@ -130,6 +130,8 @@ kbl(ineligible_scorers, format = "latex", booktabs = TRUE, escape = FALSE, lines
 
 Consulting the historical record resolves the apparent contradiction, and it involves the shared-drive practice of Section 2.2.2 twice over. At the 1956 Monaco Grand Prix, Juan Manuel Fangio drove two cars: he shared the car number 26, which finished second, with Peter Collins, and the car number 20, which finished fourth, with Eugenio Castellotti. Under the regulations of the time, the points of a shared car were divided among its drivers, but a driver who had already received points from one car was **not entitled to collect points from a second one**. Fangio therefore took his half of the second-place points (three of six, shared with Collins), while his would-be share of the fourth place, three points divided by two and the 1.5 recorded in the extract, went uncollected.
 
+\newpage
+
 The extract below places this single violating row in its full context by listing every Ferrari entry of that race:
 
 ```{r, echo=FALSE, message=FALSE}

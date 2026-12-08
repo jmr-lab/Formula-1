@@ -620,10 +620,36 @@ fine_fraction_rows <- f1_result_summary %>%
 # while the flag records that it went unawarded. If this ever returns more
 # rows (or none), Jolpica or the dbt layer has changed and §2.4.8's prose
 # ("violates this expectation exactly once") must be revisited.
-ineligible_scorers <- results %>%
+ineligible_scorers <- f1_result_summary %>%
   filter(!is.na(points),
          is_eligible_for_points == "f",
          points > 0) %>%
-  transmute(year, circuit, driver = paste(forename, surname),
-            team, position, points, detail, laps_completed) %>%
+  mutate(constructorName = paste0(map_chr(constructorImage, flag_prefix), constructorName),
+         driverName      = paste0(map_chr(driverImage, flag_prefix), driverName)) %>%
+  transmute(year, circuit, driver = driverName,
+            constructor = constructorName, position = positionOrder, points, status, laps) %>%
   arrange(year, circuit)
+
+# ---------------------------------------------------------------------------
+# Context for the eligibility violation: Ferrari entries at the 1956
+# Monaco GP (cf. report §2.4.8)
+# ---------------------------------------------------------------------------
+
+# All Ferrari entries in the race where Fangio's ineligible 1.5 share
+# occurred. The extract shows, in one view:
+#   - the shared second place (Fangio + Collins, car #26), where Fangio's
+#     extra point vs Collins is the era's fastest-lap bonus;
+#   - the shared fourth place (Castellotti + Fangio, car #20, "+1 Lap"),
+#     where Fangio's 1.5 is flagged eligible = "f" — the single violating
+#     row singled out by ineligible_scorers above;
+#   - Castellotti's and Musso's retirements, still classified — the
+#     classified-but-retired convention §2.4.9 relies on.
+# Constant columns (year, circuit, team) are dropped to save table width.
+ferrari_monaco_1956 <- f1_result_summary %>%
+  filter(year == 1956,
+         constructorName == "Ferrari",
+         circuit == "Monaco Grand Prix") %>%
+  transmute(driver = driverName, positionOrder, points,
+            eligible = is_eligible_for_points,
+            status, laps) %>%
+  arrange(positionOrder)
