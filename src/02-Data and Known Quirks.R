@@ -554,3 +554,76 @@ rm(list = setdiff(ls(envir = .GlobalEnv), keep), envir = .GlobalEnv)
 
 # Remove the temporary list so only report objects remain.
 #rm(keep)
+
+# ---------------------------------------------------------------------------
+# Races with more than one recorded winner (shared drives, cf. report §2.4.3)
+# ---------------------------------------------------------------------------
+
+# Count how many drivers are recorded in position 1 for each race session;
+# keep only sessions where more than one driver shares the win.
+shared_positions <- f1_result_summary %>%
+  filter(!is.na(positionOrder)) %>%
+  group_by(year, round, positionOrder) %>%
+  summarise(circuit = first(circuit), n = n(), .groups = "drop") %>%
+  filter(n > 1) %>%
+  arrange(year, round, positionOrder)
+
+multi_winner_races <- shared_positions %>% filter(positionOrder == 1)
+
+shared_positions_extract <- shared_positions %>% slice_head(n = 5)
+
+# ---------------------------------------------------------------------------
+# Survey of fractional point values (cf. report §2.4.5)
+# ---------------------------------------------------------------------------
+
+# All non-integer point values in the export, grouped by their fractional
+# part. Rounding to 3 decimals before counting is essential: the 1/7-point
+# shares of the 1954 British GP are stored as binary floats whose low-order
+# digits differ row to row, so without round() identical fractions would
+# split into several near-identical groups (e.g. four 0.14 buckets instead
+# of one).
+fractional_points_survey <- f1_result_summary %>%
+  filter(!is.na(points), points %% 1 != 0) %>%              # fractional values only
+  mutate(fractional_part = round(points %% 1, 3)) %>%       # normalise float noise
+  count(fractional_part, name = "n_rows") %>%
+  arrange(desc(n_rows))                                     # most common first
+
+# ---------------------------------------------------------------------------
+# Fine fractions: values that are neither integers nor exact halves
+# (cf. report §2.4.6) — the 1/7 shares of the 1954 British GP and the
+# 4/3 shares of the 1955 Argentine GP
+# ---------------------------------------------------------------------------
+flag_prefix <- function(path, width = "0.25cm") {
+  if (is.na(path) || !nzchar(path)) return("")
+  full <- normalizePath(here::here(path), winslash = "/", mustWork = FALSE)
+  sprintf("\\includegraphics[width=%s]{%s} ", width, full)
+}
+
+fine_fraction_rows <- f1_result_summary %>%
+  filter(points %% 1 != 0, abs(points %% 1 - 0.5) > 1e-9) %>%
+  mutate(constructorName = paste0(map_chr(constructorImage, flag_prefix), constructorName),
+         driverName      = paste0(map_chr(driverImage, flag_prefix), driverName)) %>%
+  select(year, circuit,
+         driver      = driverName,
+         constructor = constructorName,
+         position    = positionOrder,
+         points)
+
+# ---------------------------------------------------------------------------
+# Ineligible drivers who nevertheless scored points (cf. report §2.4.8)
+# ---------------------------------------------------------------------------
+
+# Violation of the eligibility/points correspondence: rows flagged as
+# ineligible (is_eligible_for_points == "f") yet carrying positive points.
+# Expected to return exactly ONE row — Fangio's uncollected 1.5 share at
+# the 1956 Monaco GP, where the points column preserves the notional share
+# while the flag records that it went unawarded. If this ever returns more
+# rows (or none), Jolpica or the dbt layer has changed and §2.4.8's prose
+# ("violates this expectation exactly once") must be revisited.
+ineligible_scorers <- results %>%
+  filter(!is.na(points),
+         is_eligible_for_points == "f",
+         points > 0) %>%
+  transmute(year, circuit, driver = paste(forename, surname),
+            team, position, points, detail, laps_completed) %>%
+  arrange(year, circuit)
