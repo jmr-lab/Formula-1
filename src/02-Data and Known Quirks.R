@@ -475,6 +475,7 @@ tryCatch({
   # Load the f1_result_summary view: the main per-driver/per-constructor aggregate
   # used throughout Chapter 4 (EDA)
   f1_result_summary <- dbReadTable(con, "f1_result_summary")
+  roundentry <- dbReadTable(con, "roundentry")
   
   # Attach to the global environment (same rationale as above)
   assign("f1_result_summary", f1_result_summary, envir = .GlobalEnv)
