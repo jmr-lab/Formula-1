@@ -595,20 +595,19 @@ plot_total_points_per_year <- f1_result_summary %>%
   theme(text = element_text(size = 9), legend.position = "top")
 plot_total_points_per_year
 
-# Abandonment
 season_reliability <- f1_result_summary %>%
   mutate(abandoned = status != "Finished") %>%
-  group_by(year) %>%
-  mutate(
-    is_winner   = driverName %in% driverName[positionOrder == 1],
-    is_champion = driverName %in% driverName[cumulPoints == max(cumulPoints)]
-  ) %>%
+  group_by(year, driverName) %>%
+  mutate(driver_best = max(cumulPoints)) %>%      # driver's peak championship score that season
+  group_by(year) %>%                              # regroup at season level
+  mutate(rank = dense_rank(desc(driver_best))) %>%  # 1 = champion, 2 = runner-up
   summarise(
-    Champion                = driverName[which.max(cumulPoints)][1],
-    `Results`               = n(),
-    `Abandon rate (all)`      = mean(abandoned),
-    `Abandon rate (winners)` = mean(abandoned[is_winner]),
-    `Abandon rate (champion)` = mean(abandoned[is_champion]),
+    Champion                    = driverName[rank == 1][1],
+    Runner_up                   = driverName[rank == 2][1],
+    `Results`                   = n(),
+    `Abandon rate (all)`        = mean(abandoned),
+    `Abandon rate (champion)`   = mean(abandoned[rank == 1]),
+    `Abandon rate (runner-up)`  = mean(abandoned[rank == 2]),
     .groups = "drop"
   ) %>%
   mutate(across(starts_with("Abandon rate"), ~ round(.x * 100, 1)))
@@ -617,8 +616,8 @@ season_reliability_bars <- season_reliability %>%
   select(year, All = `Abandon rate (all)`)
 
 season_reliability_lines <- season_reliability %>%
-  select(year, `Abandon rate (winners)`, `Abandon rate (champion)`) %>%
-  rename(Winners = `Abandon rate (winners)`,
+  select(year, `Abandon rate (runner-up)`, `Abandon rate (champion)`) %>%
+  rename(runnerup = `Abandon rate (runner-up)`,
          Champion = `Abandon rate (champion)`) %>%
   pivot_longer(-year, names_to = "group", values_to = "rate")
 
@@ -628,12 +627,12 @@ season_reliability_plot <- ggplot() +
   geom_line(data = season_reliability_lines, aes(x = year, y = rate, color = group),
             linewidth = 0.7) +
   geom_point(data = season_reliability_lines, aes(x = year, y = rate, color = group), size = 1.8) +
-  scale_color_manual(values = c("Winners" = "#D16103", "Champion" = "#4A6FB5")) +
+  scale_color_manual(values = c("runnerup" = "#D16103", "Champion" = "#4A6FB5")) +
   scale_x_continuous(breaks = seq(1950, 2025, 5)) +
   scale_y_continuous(limits = c(0, 100)) +
   labs(
     title = "Abandonment Rate per Season",
-    subtitle = "Bars: all entries; lines: race winners and season champion",
+    subtitle = "Bars: all entries; lines: runner-up and season champion",
     x = NULL,
     y = "Abandonment (%)",
     color = NULL
